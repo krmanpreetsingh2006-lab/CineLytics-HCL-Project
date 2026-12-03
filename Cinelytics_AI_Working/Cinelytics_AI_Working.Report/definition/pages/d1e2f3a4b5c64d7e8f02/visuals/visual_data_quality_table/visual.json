@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "visual_data_quality_table",
+  "position": {
+    "x": 650,
+    "y": 260,
+    "z": 12,
+    "width": 1240,
+    "height": 340,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_report"
+                    }
+                  },
+                  "Property": "Category"
+                }
+              },
+              "queryRef": "data_quality_report.Category",
+              "nativeQueryRef": "Category",
+              "displayName": "Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_report"
+                    }
+                  },
+                  "Property": "Metric"
+                }
+              },
+              "queryRef": "data_quality_report.Metric",
+              "nativeQueryRef": "Metric",
+              "displayName": "Audit Metric"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_report"
+                    }
+                  },
+                  "Property": "Value"
+                }
+              },
+              "queryRef": "data_quality_report.Value",
+              "nativeQueryRef": "Value",
+              "displayName": "Value / Count"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_report"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "data_quality_report.Status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_report"
+                    }
+                  },
+                  "Property": "Notes"
+                }
+              },
+              "queryRef": "data_quality_report.Notes",
+              "nativeQueryRef": "Notes",
+              "displayName": "Engineering Notes & Resolution"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'DATA QUALITY AUDIT'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

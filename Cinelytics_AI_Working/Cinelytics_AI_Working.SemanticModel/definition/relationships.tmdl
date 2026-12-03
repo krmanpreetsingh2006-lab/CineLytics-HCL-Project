@@ -1,0 +1,13 @@
+relationship 24398d06-e10a-4aa2-aa1b-9219f6b371c6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: cleaned_movies.release_date
+	toColumn: LocalDateTable_fa9b1530-f0bb-4606-9b04-619048288983.Date
+
+relationship AutoDetected_9a5e8895-20e2-4d7b-ba9f-1308edf9a6f6
+	fromColumn: movie_genres.movie_id
+	toColumn: cleaned_movies.movie_id
+
+relationship AutoDetected_16bcd55b-bfda-4397-b226-d4c81998db00
+	fromColumn: movie_genres.genre_id
+	toColumn: genres.genre_id
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Cinelytics_AI_Working"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ed43d7a4-8f16-4a94-a502-62df595f9dd1"
+  }
+}

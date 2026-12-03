@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c827af0a939fd7a62e73",
+  "position": {
+    "x": 615.43945459722943,
+    "y": 440.48175011306722,
+    "z": 4,
+    "height": 279.93232717465952,
+    "width": 343.74043116300106,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "release_year"
+                }
+              },
+              "queryRef": "cleaned_movies.release_year",
+              "nativeQueryRef": "release_year",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "Total Movies"
+                }
+              },
+              "queryRef": "cleaned_movies.Total Movies",
+              "nativeQueryRef": "Total Movies"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "cleaned_movies"
+                  }
+                },
+                "Property": "Total Movies"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Movies Released By year'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "947897d8c1409acc52fc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cleaned_movies"
+              }
+            },
+            "Property": "release_year"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "701d9e02bfcf18d1ec7a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cleaned_movies"
+              }
+            },
+            "Property": "Total Movies"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

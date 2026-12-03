@@ -1,0 +1,11 @@
+movie_id,title,release_year,genre_names,budget,revenue,profit,roi_percentage,vote_average,vote_count,profit_rank
+19995,Avatar,2009,"Action, Adventure, Fantasy, Science Fiction",237000000,2787965087,2550965087.0,1076.36,7.2,11800,1
+597,Titanic,1997,"Drama, Romance, Thriller",200000000,1845034188,1645034188.0,822.52,7.5,7562,2
+135397,Jurassic World,2015,"Action, Adventure, Science Fiction, Thriller",150000000,1513528810,1363528810.0,909.02,6.5,8662,3
+168259,Furious 7,2015,Action,190000000,1506249360,1316249360.0,692.76,7.3,4176,4
+24428,The Avengers,2012,"Science Fiction, Action, Adventure",220000000,1519557910,1299557910.0,590.71,7.4,11776,5
+99861,Avengers: Age of Ultron,2015,"Action, Adventure, Science Fiction",280000000,1405403694,1125403694.0,401.93,7.3,6767,6
+109445,Frozen,2013,"Animation, Adventure, Family",150000000,1274219009,1124219009.0,749.48,7.3,5295,7
+211672,Minions,2015,"Family, Animation, Adventure, Comedy",74000000,1156730962,1082730962.0,1463.15,6.4,4571,8
+122,The Lord of the Rings: The Return of the King,2003,"Adventure, Fantasy, Action",94000000,1118888979,1024888979.0,1090.31,8.1,8064,9
+68721,Iron Man 3,2013,"Action, Adventure, Science Fiction",200000000,1215439994,1015439994.0,507.72,6.8,8806,10

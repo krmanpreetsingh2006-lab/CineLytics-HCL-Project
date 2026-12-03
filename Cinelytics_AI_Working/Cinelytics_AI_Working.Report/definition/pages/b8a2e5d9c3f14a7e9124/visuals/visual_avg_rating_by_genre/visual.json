@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "visual_avg_rating_by_genre",
+  "position": {
+    "x": 1320,
+    "y": 180,
+    "z": 8,
+    "width": 570,
+    "height": 410,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "genres"
+                    }
+                  },
+                  "Property": "genre_name"
+                }
+              },
+              "queryRef": "genres.genre_name",
+              "nativeQueryRef": "Genre",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "Genre Average Rating"
+                }
+              },
+              "queryRef": "cleaned_movies.Genre Average Rating",
+              "nativeQueryRef": "Average TMDB Rating"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "cleaned_movies"
+                  }
+                },
+                "Property": "Genre Average Rating"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Average TMDB Community Rating by Genre (0-10)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

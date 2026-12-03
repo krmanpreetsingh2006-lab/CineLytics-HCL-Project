@@ -1,0 +1,190 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "visual_movie_explorer_table",
+  "position": {
+    "x": 30,
+    "y": 615,
+    "z": 13,
+    "width": 1860,
+    "height": 440,
+    "tabOrder": 13
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "title"
+                }
+              },
+              "queryRef": "cleaned_movies.title",
+              "nativeQueryRef": "Movie Title",
+              "displayName": "Movie Title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "release_year"
+                }
+              },
+              "queryRef": "cleaned_movies.release_year",
+              "nativeQueryRef": "Year",
+              "displayName": "Year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "genre_names"
+                }
+              },
+              "queryRef": "cleaned_movies.genre_names",
+              "nativeQueryRef": "Genres",
+              "displayName": "Genres"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "vote_average"
+                }
+              },
+              "queryRef": "cleaned_movies.vote_average",
+              "nativeQueryRef": "TMDB Rating",
+              "displayName": "TMDB Rating"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "vote_count"
+                }
+              },
+              "queryRef": "cleaned_movies.vote_count",
+              "nativeQueryRef": "Votes",
+              "displayName": "Votes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "budget"
+                }
+              },
+              "queryRef": "cleaned_movies.budget",
+              "nativeQueryRef": "Budget ($)",
+              "displayName": "Budget ($)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "revenue"
+                }
+              },
+              "queryRef": "cleaned_movies.revenue",
+              "nativeQueryRef": "Revenue ($)",
+              "displayName": "Revenue ($)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "profit"
+                }
+              },
+              "queryRef": "cleaned_movies.profit",
+              "nativeQueryRef": "Profit ($)",
+              "displayName": "Profit ($)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "roi_percentage"
+                }
+              },
+              "queryRef": "cleaned_movies.roi_percentage",
+              "nativeQueryRef": "ROI (%)",
+              "displayName": "ROI (%)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "cleaned_movies"
+                  }
+                },
+                "Property": "vote_count"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'MOVIE DATABASE EXPLORER'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

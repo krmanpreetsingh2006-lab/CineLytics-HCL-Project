@@ -1,0 +1,77 @@
+{
+  "modelName": "Cinelytics_DataModel",
+  "version": "1.0.0",
+  "tables": [
+    {
+      "name": "Cleaned_Movies",
+      "type": "Fact & Dimension",
+      "source": "data/processed/cleaned_movies.csv",
+      "rowCount": 4803,
+      "columns": [
+        {"name": "movie_id", "dataType": "Int64", "isKey": true},
+        {"name": "title", "dataType": "String"},
+        {"name": "original_title", "dataType": "String"},
+        {"name": "release_date", "dataType": "DateTime"},
+        {"name": "release_year", "dataType": "Int64"},
+        {"name": "runtime", "dataType": "Double"},
+        {"name": "genre_names", "dataType": "String"},
+        {"name": "genre_count", "dataType": "Int64"},
+        {"name": "vote_average", "dataType": "Double", "description": "TMDB Community Rating (0-10 scale)"},
+        {"name": "vote_count", "dataType": "Int64"},
+        {"name": "popularity", "dataType": "Double"},
+        {"name": "budget", "dataType": "Int64", "formatString": "$#,0"},
+        {"name": "revenue", "dataType": "Int64", "formatString": "$#,0"},
+        {"name": "profit", "dataType": "Int64", "formatString": "$#,0"},
+        {"name": "roi_percentage", "dataType": "Double", "formatString": "0.0%"},
+        {"name": "is_budget_missing", "dataType": "Int64"},
+        {"name": "is_revenue_zero", "dataType": "Int64"},
+        {"name": "is_profit_calculable", "dataType": "Int64"},
+        {"name": "original_language", "dataType": "String"},
+        {"name": "status", "dataType": "String"}
+      ]
+    },
+    {
+      "name": "Movie_Genres",
+      "type": "Bridge",
+      "source": "data/processed/movie_genres.csv",
+      "rowCount": 12188,
+      "columns": [
+        {"name": "movie_id", "dataType": "Int64"},
+        {"name": "genre_id", "dataType": "Int64"},
+        {"name": "genre_name", "dataType": "String"}
+      ]
+    },
+    {
+      "name": "Genres",
+      "type": "Dimension",
+      "source": "data/processed/genres.csv",
+      "rowCount": 21,
+      "columns": [
+        {"name": "genre_id", "dataType": "Int64", "isKey": true},
+        {"name": "genre_name", "dataType": "String"}
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "name": "Rel_Genres_MovieGenres",
+      "fromTable": "Genres",
+      "fromColumn": "genre_id",
+      "toTable": "Movie_Genres",
+      "toColumn": "genre_id",
+      "cardinality": "OneToMany",
+      "crossFilteringBehavior": "SingleDirection",
+      "isActive": true
+    },
+    {
+      "name": "Rel_Movies_MovieGenres",
+      "fromTable": "Cleaned_Movies",
+      "fromColumn": "movie_id",
+      "toTable": "Movie_Genres",
+      "toColumn": "movie_id",
+      "cardinality": "OneToMany",
+      "crossFilteringBehavior": "BothDirections",
+      "isActive": true
+    }
+  ]
+}

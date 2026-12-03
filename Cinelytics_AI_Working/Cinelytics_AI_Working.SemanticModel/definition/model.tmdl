@@ -1,0 +1,24 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["cleaned_movies","movie_genres","genres"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table cleaned_movies
+ref table DateTableTemplate_476c888a-5adf-4156-8812-77625c008d44
+ref table LocalDateTable_fa9b1530-f0bb-4606-9b04-619048288983
+ref table movie_genres
+ref table genres
+ref table data_quality_report
+
+ref cultureInfo en-IN
+

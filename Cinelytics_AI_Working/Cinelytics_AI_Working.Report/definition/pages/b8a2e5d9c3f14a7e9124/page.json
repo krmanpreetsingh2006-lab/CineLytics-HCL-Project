@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b8a2e5d9c3f14a7e9124",
+  "displayName": "Genre Intelligence",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

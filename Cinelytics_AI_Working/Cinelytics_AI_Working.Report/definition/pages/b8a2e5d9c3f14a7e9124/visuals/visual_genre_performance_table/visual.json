@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "visual_genre_performance_table",
+  "position": {
+    "x": 30,
+    "y": 610,
+    "z": 9,
+    "width": 1860,
+    "height": 440,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "genres"
+                    }
+                  },
+                  "Property": "genre_name"
+                }
+              },
+              "queryRef": "genres.genre_name",
+              "nativeQueryRef": "Genre",
+              "displayName": "Genre"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "Genre Movie Count"
+                }
+              },
+              "queryRef": "cleaned_movies.Genre Movie Count",
+              "nativeQueryRef": "Movie Count",
+              "displayName": "Movie Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "Genre Average Rating"
+                }
+              },
+              "queryRef": "cleaned_movies.Genre Average Rating",
+              "nativeQueryRef": "TMDB Rating",
+              "displayName": "TMDB Rating"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "Genre Revenue"
+                }
+              },
+              "queryRef": "cleaned_movies.Genre Revenue",
+              "nativeQueryRef": "Total Revenue",
+              "displayName": "Total Revenue ($)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "Genre Total Budget"
+                }
+              },
+              "queryRef": "cleaned_movies.Genre Total Budget",
+              "nativeQueryRef": "Total Budget",
+              "displayName": "Total Budget ($)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "Genre Total Profit"
+                }
+              },
+              "queryRef": "cleaned_movies.Genre Total Profit",
+              "nativeQueryRef": "Net Profit",
+              "displayName": "Net Profit ($)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "Genre ROI"
+                }
+              },
+              "queryRef": "cleaned_movies.Genre ROI",
+              "nativeQueryRef": "Commercial ROI (%)",
+              "displayName": "Commercial ROI (%)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Comprehensive Genre Performance Benchmarking Matrix'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

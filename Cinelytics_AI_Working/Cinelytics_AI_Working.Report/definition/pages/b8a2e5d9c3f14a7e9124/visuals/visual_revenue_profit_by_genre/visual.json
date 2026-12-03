@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "visual_revenue_profit_by_genre",
+  "position": {
+    "x": 650,
+    "y": 180,
+    "z": 7,
+    "width": 650,
+    "height": 410,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "genres"
+                    }
+                  },
+                  "Property": "genre_name"
+                }
+              },
+              "queryRef": "genres.genre_name",
+              "nativeQueryRef": "Genre",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "Genre Revenue"
+                }
+              },
+              "queryRef": "cleaned_movies.Genre Revenue",
+              "nativeQueryRef": "Revenue ($)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "Genre Total Profit"
+                }
+              },
+              "queryRef": "cleaned_movies.Genre Total Profit",
+              "nativeQueryRef": "Profit ($)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "cleaned_movies"
+                  }
+                },
+                "Property": "Genre Revenue"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Worldwide Revenue & Net Profit by Genre ($)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

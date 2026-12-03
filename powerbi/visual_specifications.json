@@ -1,0 +1,59 @@
+{
+  "project": "CINELYTICS",
+  "theme": "Cinematic Dark (#0D0F12, Charcoal, Gold, Cyan, Purple)",
+  "canvasDimensions": {"width": 1920, "height": 1080, "aspectRatio": "16:9"},
+  "pages": [
+    {
+      "pageNumber": 1,
+      "pageName": "Cinematic Overview",
+      "status": "Manually Created in Power BI Desktop (PRESERVED)",
+      "description": "Executive portfolio overview, macro box-office trajectory, genre breakdown, top profit champions, and budget vs revenue scatter plot.",
+      "visuals": [
+        {"id": "v1_1", "type": "kpi_card_group", "title": "Top Executive KPIs", "measures": ["Total Movies", "Average TMDB Rating", "Total Revenue", "Total Budget", "Total Profit", "Average Runtime"]},
+        {"id": "v1_2", "type": "area_chart", "title": "Worldwide Revenue & Budget Longitudinal Trajectory (1980 - 2016)", "xAxis": "release_year", "yAxis": "total_revenue", "secondaryYAxis": "total_budget"},
+        {"id": "v1_3", "type": "bar_chart", "title": "Top 8 Box-Office Revenue Generating Genres", "yAxis": "genre_name", "xAxis": "Genre Total Revenue"},
+        {"id": "v1_4", "type": "bar_chart", "title": "Top 10 Most Profitable Movies in History", "yAxis": "title", "xAxis": "Total Profit"},
+        {"id": "v1_5", "type": "scatter_plot", "title": "Production Budget vs Worldwide Revenue (N=3,229)", "xAxis": "budget", "yAxis": "revenue", "breakEvenLine": true}
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "pageName": "Genre Intelligence",
+      "status": "Ready for Addition via Setup Guide & Mockup Provided",
+      "description": "Normalized genre attribution across 21 distinct genres, volume saturation, rating consistency, and capital gross comparisons.",
+      "visuals": [
+        {"id": "v2_kpis", "type": "card_row", "title": "Genre Intelligence Top KPIs", "cards": ["Total Genres (21)", "Top Revenue Genre (Adventure, $164.8B)", "Top Volume Genre (Drama, 2,297)", "Top Rated Major (Drama, 6.39)", "Top ROI Genre (Animation, 239.6%)"]},
+        {"id": "v2_1", "type": "clustered_bar_chart", "title": "Film Catalog Volume by Genre (Top 10)", "x": 40, "y": 190, "w": 890, "h": 410, "yAxis": "Genres[genre_name]", "xAxis": "Genre Movie Count", "color": "#38BDF8"},
+        {"id": "v2_2", "type": "clustered_bar_chart", "title": "Worldwide Revenue vs. Budget Outlay by Genre", "x": 990, "y": 190, "w": 890, "h": 410, "yAxis": "Genres[genre_name]", "xAxis": ["Genre Total Revenue (#E5A93C)", "Genre Total Budget (#EF4444)"]},
+        {"id": "v2_3", "type": "clustered_bar_chart", "title": "Average TMDB Rating by Genre (Min 20 Films)", "x": 40, "y": 620, "w": 890, "h": 420, "yAxis": "Genres[genre_name]", "xAxis": "Genre Average Rating", "color": "#8B5CF6", "xMin": 5.0, "xMax": 7.2},
+        {"id": "v2_4", "type": "scatter_plot", "title": "Strategic Genre Landscape: Capital vs Gross", "x": 990, "y": 620, "w": 890, "h": 420, "xAxis": "Genre Total Budget", "yAxis": "Genre Total Revenue", "size": "Genre Movie Count", "color": "Genre Average Rating"}
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "pageName": "Box Office & Profitability",
+      "status": "Ready for Addition via Setup Guide & Mockup Provided",
+      "description": "Commercial return distribution, capital efficiency, ROI multiples, and profit champions analysis across 3,229 verified titles.",
+      "visuals": [
+        {"id": "v3_kpis", "type": "card_row", "title": "Commercial Profitability Top KPIs", "cards": ["Commercial Releases (3,229)", "Total Net Profit ($260.22B)", "Avg Profit / Film ($80.59M)", "Top Movie Profit (Avatar, $2.55B)", "Peak Blockbuster ROI (Minions, 1,463%)"]},
+        {"id": "v3_1", "type": "stacked_bar_chart", "title": "Top 10 Profit Champions: Production Budget vs. Net Profit ($M)", "x": 40, "y": 190, "w": 890, "h": 410, "yAxis": "Cleaned_Movies[title]", "xAxis": ["budget (#EF4444)", "profit (#10B981)"]},
+        {"id": "v3_2", "type": "clustered_bar_chart", "title": "Return on Investment (ROI %) of Top 10 Profit Champions", "x": 990, "y": 190, "w": 890, "h": 410, "yAxis": "Cleaned_Movies[title]", "xAxis": "roi_percentage", "color": "#E5A93C"},
+        {"id": "v3_3", "type": "scatter_plot", "title": "Production Budget vs. Worldwide Revenue (Break-Even Frontier)", "x": 40, "y": 620, "w": 890, "h": 420, "xAxis": "Cleaned_Movies[budget]", "yAxis": "Cleaned_Movies[revenue]", "referenceLine": "y=x"},
+        {"id": "v3_4", "type": "column_chart", "title": "Cumulative Theatrical Net Profit by Release Decade ($ Billions)", "x": 990, "y": 620, "w": 890, "h": 420, "xAxis": "Decade", "yAxis": "Total Profit", "color": "#38BDF8"}
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "pageName": "Movie Explorer & Data Quality",
+      "status": "Ready for Addition via Setup Guide & Mockup Provided",
+      "description": "Multi-slicer catalog search, title-level inspection, audit metrics, and missing value quarantine breakdown.",
+      "visuals": [
+        {"id": "v4_kpis", "type": "card_row", "title": "Catalog Governance KPIs", "cards": ["Total Catalog (4,803 - PASS)", "Missing Budget (1,037 - FLAGGED)", "Zero Revenue (1,427 - FLAGGED)", "Multi-Genre (3,875 - NORMALIZED)", "Clean Commercial (3,229 - VERIFIED)"]},
+        {"id": "v4_slicers", "type": "slicer_panel", "title": "Interactive Slicers Panel", "x": 40, "y": 190, "w": 400, "h": 850, "slicers": ["Release Year (Between)", "Genre (Dropdown)", "TMDB Community Rating (Between)", "Minimum Vote Count (Greater Than)"]},
+        {"id": "v4_1", "type": "donut_chart", "title": "Catalog Financial Data Quality Breakdown", "x": 460, "y": 190, "w": 660, "h": 410, "legend": "Quality Category", "values": "Movie Count"},
+        {"id": "v4_2", "type": "column_chart", "title": "Missing Budget & Zero Revenue Trends by Decade", "x": 1140, "y": 190, "w": 740, "h": 410, "xAxis": "Decade", "yAxis": ["Missing Budget Count", "Zero Revenue Count"]},
+        {"id": "v4_3", "type": "table_visual", "title": "Master Searchable Movie Table", "x": 460, "y": 620, "w": 1420, "h": 420, "columns": ["title", "release_year", "genre_names", "vote_average", "vote_count", "budget", "revenue", "profit", "runtime"]}
+      ]
+    }
+  ]
+}

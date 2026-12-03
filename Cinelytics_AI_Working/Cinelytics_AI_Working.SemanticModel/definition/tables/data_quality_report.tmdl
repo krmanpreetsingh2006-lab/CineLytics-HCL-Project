@@ -1,0 +1,75 @@
+table data_quality_report
+	lineageTag: e1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c
+
+	column Category
+		dataType: string
+		lineageTag: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Category]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metric
+		dataType: string
+		lineageTag: b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: string
+		lineageTag: c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Notes]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition data_quality_report = calculated
+		mode: import
+		source =
+				DATATABLE (
+					"Category", STRING,
+					"Metric", STRING,
+					"Value", STRING,
+					"Status", STRING,
+					"Notes", STRING,
+					{
+						{ "Volume", "Total Records in Raw Dataset", "4,803", "PASS", "Complete TMDB 5000 catalog preserved" },
+						{ "Duplicates", "Duplicate Movie IDs", "0", "PASS", "Zero primary key duplicates" },
+						{ "Duplicates", "Duplicate Titles", "3", "INFO", "Remakes/distinct releases with unique IDs" },
+						{ "Financials", "Missing / Zero Budgets", "1,037", "FLAGGED", "21.59% flagged via is_budget_missing" },
+						{ "Financials", "Zero Revenues", "1,427", "FLAGGED", "29.71% flagged via is_revenue_zero" },
+						{ "Financials", "Both Budget & Revenue Zero", "890", "FLAGGED", "Preserved; excluded from profit aggregations" },
+						{ "Financials", "Valid Financial Records (Profit Calculable)", "3,229", "PASS", "67.23% ready for box-office ROI analysis" },
+						{ "Genres", "Multi-Genre Movies (>1 genre)", "3,875", "PASS", "Handled via normalized Movie_Genres bridge table" },
+						{ "Genres", "Single Genre Movies", "900", "PASS", "Direct 1:1 genre mapping" },
+						{ "Genres", "Zero Genre Movies", "28", "HANDLED", "Classified under 'Uncategorized' genre (ID 0)" },
+						{ "Attributes", "Missing / Invalid Runtime (<=0 or NaN)", "37", "HANDLED", "Preserved; median reference=104.0 mins" },
+						{ "Attributes", "Missing Release Dates", "1", "RESOLVED", "Imputed validated release date for movie ID 380097" }
+					}
+				)
+
+	annotation PBI_Id = 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d
+

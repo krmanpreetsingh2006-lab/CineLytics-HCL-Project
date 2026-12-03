@@ -1,0 +1,372 @@
+table cleaned_movies
+	lineageTag: 0b4c2d36-891e-4de9-9645-75f8f0431fe9
+
+	measure 'Total Movies' =
+			
+			DISTINCTCOUNT(cleaned_movies[movie_id])
+		formatString: 0
+		lineageTag: 27e05de4-5443-4402-946d-747e59d9d86f
+
+	measure 'Average TMDB Rating' =
+			
+			AVERAGE(cleaned_movies[vote_average])
+		lineageTag: 34f42421-8110-4a32-804a-d256486ffc9e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Revenue' =
+			
+			SUM(cleaned_movies[revenue])
+		formatString: 0
+		lineageTag: fb0cf0f5-31db-473a-ae70-21c96e31ad99
+
+	measure 'Total Profit' =
+			
+			SUM(cleaned_movies[profit])
+		formatString: 0
+		lineageTag: e4dca080-279f-488d-975e-6e61a5e30725
+
+	measure 'Genre Average Rating' =
+			
+			CALCULATE(
+			    AVERAGE(cleaned_movies[vote_average]),
+			    TREATAS(
+			        VALUES(movie_genres[movie_id]),
+			        cleaned_movies[movie_id]
+			    )
+			)
+		lineageTag: 60d94875-a8c5-447f-b1e8-6778562ecb23
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Genre Revenue' =
+			
+			CALCULATE(
+			    SUM(cleaned_movies[revenue]),
+			    TREATAS(
+			        VALUES(movie_genres[movie_id]),
+			        cleaned_movies[movie_id]
+			    )
+			)
+		formatString: 0
+		lineageTag: e7726a7d-3fc5-4b37-b579-c253420c2a96
+
+	measure 'Total Genres' = DISTINCTCOUNT(genres[genre_name])
+		formatString: 0
+		lineageTag: b01a8f9c-7b44-4822-a982-cb8a9926d701
+
+	measure 'Genre Movie Count' =
+			CALCULATE(
+			    DISTINCTCOUNT(movie_genres[movie_id]),
+			    TREATAS(
+			        VALUES(genres[genre_id]),
+			        movie_genres[genre_id]
+			    )
+			)
+		formatString: #,0
+		lineageTag: c12b9e0d-8c55-4933-ba93-dc9b0037e802
+
+	measure 'Genre Total Budget' =
+			CALCULATE(
+			    SUM(cleaned_movies[budget]),
+			    TREATAS(
+			        VALUES(movie_genres[movie_id]),
+			        cleaned_movies[movie_id]
+			    )
+			)
+		formatString: $#,0
+		lineageTag: d23c0f1e-9d66-4a44-cb04-ed0c1148f903
+
+	measure 'Genre Total Profit' =
+			CALCULATE(
+			    SUM(cleaned_movies[profit]),
+			    TREATAS(
+			        VALUES(movie_genres[movie_id]),
+			        cleaned_movies[movie_id]
+			    )
+			)
+		formatString: $#,0
+		lineageTag: e34d1a2f-0e77-4b55-dc15-fe1d2259a014
+
+	measure 'Genre ROI' =
+			VAR Rev = [Genre Revenue]
+			VAR Bud = [Genre Total Budget]
+			RETURN
+			DIVIDE(Rev - Bud, Bud, 0)
+		formatString: 0.0%
+		lineageTag: f45e2b3a-1f88-4c66-ed26-af2e336ab125
+
+	measure 'Valid Commercial Movies Count' =
+			CALCULATE(
+			    COUNTROWS(cleaned_movies),
+			    cleaned_movies[is_profit_calculable] = 1
+			)
+		formatString: #,0
+		lineageTag: a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d
+
+	measure 'Total Budget' = SUM(cleaned_movies[budget])
+		formatString: $#,0
+		lineageTag: b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e
+
+	measure 'Commercial Total Revenue' =
+			CALCULATE(
+			    SUM(cleaned_movies[revenue]),
+			    cleaned_movies[is_profit_calculable] = 1
+			)
+		formatString: $#,0
+		lineageTag: c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f
+
+	measure 'Commercial Total Budget' =
+			CALCULATE(
+			    SUM(cleaned_movies[budget]),
+			    cleaned_movies[is_profit_calculable] = 1
+			)
+		formatString: $#,0
+		lineageTag: d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a
+
+	measure 'Commercial Total Profit' =
+			CALCULATE(
+			    SUM(cleaned_movies[profit]),
+			    cleaned_movies[is_profit_calculable] = 1
+			)
+		formatString: $#,0
+		lineageTag: e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b
+
+	measure 'Commercial ROI' =
+			VAR TotProfit = [Commercial Total Profit]
+			VAR TotBud = [Commercial Total Budget]
+			RETURN
+			DIVIDE(TotProfit, TotBud, 0)
+		formatString: 0.0%
+		lineageTag: f6a7b8c9-d0e1-4f2a-3b4c-5d6e7f8a9b0c
+
+	measure 'Missing Budget Movies Count' = CALCULATE(COUNTROWS('cleaned_movies'), 'cleaned_movies'[is_budget_missing] = 1)
+		formatString: #,##0
+
+	measure 'Missing Budget Pct' = DIVIDE([Missing Budget Movies Count], [Total Movies], 0)
+		formatString: 0.0%
+
+	measure 'Zero Revenue Movies Count' = CALCULATE(COUNTROWS('cleaned_movies'), 'cleaned_movies'[is_revenue_zero] = 1)
+		formatString: #,##0
+
+	measure 'Zero Revenue Pct' = DIVIDE([Zero Revenue Movies Count], [Total Movies], 0)
+		formatString: 0.0%
+
+	measure 'Multi Genre Movies Count' = CALCULATE(COUNTROWS('cleaned_movies'), 'cleaned_movies'[genre_count] > 1)
+		formatString: #,##0
+
+	measure 'Multi Genre Pct' = DIVIDE([Multi Genre Movies Count], [Total Movies], 0)
+		formatString: 0.0%
+
+	column movie_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 17633338-e133-4030-8a5e-17ad347541b4
+		summarizeBy: none
+		sourceColumn: movie_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 670dd590-a536-4e8f-8800-e10024f3ab66
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column original_title
+		dataType: string
+		lineageTag: 700bea5c-f462-4b62-b47b-0c7f321904b4
+		summarizeBy: none
+		sourceColumn: original_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column release_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 12a2df75-46de-48bc-9f25-cd2d2881580c
+		summarizeBy: none
+		sourceColumn: release_date
+
+		variation Variation
+			isDefault
+			relationship: 24398d06-e10a-4aa2-aa1b-9219f6b371c6
+			defaultHierarchy: LocalDateTable_fa9b1530-f0bb-4606-9b04-619048288983.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column release_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 440bc87d-affc-4533-bfe6-a80e29a6f67c
+		summarizeBy: sum
+		sourceColumn: release_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column runtime
+		dataType: int64
+		formatString: 0
+		lineageTag: 8932fb91-ca99-4a0d-b2eb-4a650bd6f0c4
+		summarizeBy: sum
+		sourceColumn: runtime
+
+		annotation SummarizationSetBy = Automatic
+
+	column genre_names
+		dataType: string
+		lineageTag: be5d28ae-0a79-45c7-bbb3-5fcaa24fa94b
+		summarizeBy: none
+		sourceColumn: genre_names
+
+		annotation SummarizationSetBy = Automatic
+
+	column genre_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a3f69a9-7e1c-4c70-8a27-b2742d5ca13b
+		summarizeBy: sum
+		sourceColumn: genre_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column vote_average
+		dataType: double
+		lineageTag: 521fda37-9255-425a-8d17-d45f5d26eec7
+		summarizeBy: sum
+		sourceColumn: vote_average
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vote_count
+		dataType: int64
+		formatString: 0
+		lineageTag: de80307a-9f74-4874-9212-4c87be2b63f3
+		summarizeBy: sum
+		sourceColumn: vote_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column popularity
+		dataType: double
+		lineageTag: f9b4f5ad-aab0-427c-b17a-68af07b87928
+		summarizeBy: sum
+		sourceColumn: popularity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column budget
+		dataType: int64
+		formatString: 0
+		lineageTag: bcfff655-49b4-4bec-bda8-db7238eb8cba
+		summarizeBy: sum
+		sourceColumn: budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: int64
+		formatString: 0
+		lineageTag: 883ebc8c-bfb7-4ab2-a6bb-ea57d1febb01
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit
+		dataType: int64
+		formatString: 0
+		lineageTag: b413cd76-7789-41b1-afd5-19366d896314
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_percentage
+		dataType: double
+		lineageTag: b67251b5-683d-4fd7-8148-f4b09ac90f1a
+		summarizeBy: sum
+		sourceColumn: roi_percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_budget_missing
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fadb1a1-4874-4a9d-ae7a-d79d9a4857ee
+		summarizeBy: sum
+		sourceColumn: is_budget_missing
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_revenue_zero
+		dataType: int64
+		formatString: 0
+		lineageTag: f6cd42a8-e94e-484e-a5e5-b6f46cb7215e
+		summarizeBy: sum
+		sourceColumn: is_revenue_zero
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_profit_calculable
+		dataType: int64
+		formatString: 0
+		lineageTag: d0b00d37-3f24-41e4-96da-f42ecf00816e
+		summarizeBy: sum
+		sourceColumn: is_profit_calculable
+
+		annotation SummarizationSetBy = Automatic
+
+	column original_language
+		dataType: string
+		lineageTag: 417a39f9-6cc8-407b-91eb-c48339bc3d3a
+		summarizeBy: none
+		sourceColumn: original_language
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: e9d15a16-964d-47ce-b1bd-d88758453ccf
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Commercial Status' =
+			SWITCH(
+				TRUE(),
+				'cleaned_movies'[is_profit_calculable] = 1, "Clean Commercial",
+				'cleaned_movies'[is_budget_missing] = 1 && 'cleaned_movies'[is_revenue_zero] = 0, "Missing/Zero Budget Only",
+				'cleaned_movies'[is_budget_missing] = 0 && 'cleaned_movies'[is_revenue_zero] = 1, "Zero Revenue Only",
+				'cleaned_movies'[is_budget_missing] = 1 && 'cleaned_movies'[is_revenue_zero] = 1, "Both Budget and Revenue Invalid",
+				"Unknown"
+			)
+		dataType: string
+		lineageTag: e6a7b8c9-d0e1-4f2a-b3c4-d5e6f7a8b9c0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cleaned_movies = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\krman\OneDrive\Desktop\CineLytics\data\processed\cleaned_movies.csv"),[Delimiter=",", Columns=20, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"movie_id", Int64.Type}, {"title", type text}, {"original_title", type text}, {"release_date", type date}, {"release_year", Int64.Type}, {"runtime", Int64.Type}, {"genre_names", type text}, {"genre_count", Int64.Type}, {"vote_average", type number}, {"vote_count", Int64.Type}, {"popularity", type number}, {"budget", Int64.Type}, {"revenue", Int64.Type}, {"profit", Int64.Type}, {"roi_percentage", type number}, {"is_budget_missing", Int64.Type}, {"is_revenue_zero", Int64.Type}, {"is_profit_calculable", Int64.Type}, {"original_language", type text}, {"status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "kpi_valid_commercial",
+  "position": {
+    "x": 1534,
+    "y": 90,
+    "z": 5,
+    "width": 356,
+    "height": 75,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "Valid Commercial Movies Count"
+                }
+              },
+              "queryRef": "cleaned_movies.Valid Commercial Movies Count",
+              "nativeQueryRef": "Valid Commercial"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Valid Commercial Movies'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'3,229 Movies (67.2% Calculable)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

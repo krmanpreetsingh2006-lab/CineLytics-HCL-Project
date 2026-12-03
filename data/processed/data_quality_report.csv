@@ -1,0 +1,13 @@
+Category,Metric,Value,Status,Notes
+Volume,Total Records in Raw Dataset,4803,PASS,Complete TMDB 5000 catalog preserved
+Duplicates,Duplicate Movie IDs,0,PASS,Zero primary key duplicates
+Duplicates,Duplicate Titles,3,INFO,Remakes/distinct releases with unique IDs
+Financials,Missing / Zero Budgets,1037,FLAGGED,21.59% flagged via is_budget_missing
+Financials,Zero Revenues,1427,FLAGGED,29.71% flagged via is_revenue_zero
+Financials,Both Budget & Revenue Zero,890,FLAGGED,Preserved; excluded from profit aggregations
+Financials,Valid Financial Records (Profit Calculable),3229,PASS,67.23% ready for box-office ROI analysis
+Genres,Multi-Genre Movies (>1 genre),3875,PASS,Handled via normalized Movie_Genres bridge table
+Genres,Single Genre Movies,900,PASS,Direct 1:1 genre mapping
+Genres,Zero Genre Movies,28,HANDLED,Classified under 'Uncategorized' genre (ID 0)
+Attributes,Missing / Invalid Runtime (<=0 or NaN),37,HANDLED,Preserved; median reference=104.0 mins
+Attributes,Missing Release Dates,1,RESOLVED,Imputed validated release date for movie ID 380097

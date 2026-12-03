@@ -1,0 +1,41 @@
+table movie_genres
+	lineageTag: c86abf9a-9e0c-4822-ad1e-e57c240f45ec
+
+	column movie_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d80a9cc1-9e07-4743-8c3f-de3331d0ca7e
+		summarizeBy: none
+		sourceColumn: movie_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column genre_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 710a6d8c-73ea-40d3-a966-9c3aeeefa241
+		summarizeBy: none
+		sourceColumn: genre_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column genre_name
+		dataType: string
+		lineageTag: 2c645321-956b-4533-a961-f72877a57c39
+		summarizeBy: none
+		sourceColumn: genre_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition movie_genres = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\krman\OneDrive\Desktop\CineLytics\data\processed\movie_genres.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"movie_id", Int64.Type}, {"genre_id", Int64.Type}, {"genre_name", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

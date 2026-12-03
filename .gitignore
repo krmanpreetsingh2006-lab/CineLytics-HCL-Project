@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.ipynb_checkpoints
+.pytest_cache/
+
+# Environments & Secrets
+.env
+*.env
+.venv/
+env/
+venv/
+ENV/
+*.key
+*.pem
+*credentials*.json
+
+# Distribution / Packaging
+build/
+dist/
+*.egg-info/
+
+# Operating System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Power BI Local Cache & Working Backups
+*.pbi.tmp
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+*.pbip.bak
+Cinelytics_AI_Working/backups/
+
+# Local Agent Tooling Metadata
+.agents/

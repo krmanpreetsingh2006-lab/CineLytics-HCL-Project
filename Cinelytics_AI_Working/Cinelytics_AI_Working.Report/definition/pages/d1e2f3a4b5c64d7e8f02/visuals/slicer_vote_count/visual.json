@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "slicer_vote_count",
+  "position": {
+    "x": 1158,
+    "y": 175,
+    "z": 9,
+    "height": 75,
+    "width": 356,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "vote_count"
+                }
+              },
+              "queryRef": "cleaned_movies.vote_count",
+              "nativeQueryRef": "Vote Count",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filter by Vote Count'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

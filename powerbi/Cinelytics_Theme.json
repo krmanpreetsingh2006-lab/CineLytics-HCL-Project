@@ -1,0 +1,92 @@
+{
+  "name": "Cinelytics Cinematic Dark",
+  "dataColors": [
+    "#E5A93C",
+    "#38BDF8",
+    "#8B5CF6",
+    "#10B981",
+    "#F43F5E",
+    "#F59E0B",
+    "#6366F1",
+    "#EC4899",
+    "#14B8A6",
+    "#A855F7"
+  ],
+  "background": "#0D0F12",
+  "foreground": "#F8FAFC",
+  "tableAccent": "#E5A93C",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#1A1D24" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "color": { "solid": { "color": "#2E3440" } },
+            "radius": 8,
+            "show": true
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#000000" } },
+            "position": "Outer",
+            "preset": "BottomRight",
+            "shadowBlur": 8,
+            "shadowDistance": 3,
+            "transparency": 60
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#FFC857" } },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold",
+            "alignment": "left"
+          }
+        ],
+        "labels": [
+          {
+            "fontColor": { "solid": { "color": "#CBD5E1" } },
+            "fontSize": 9,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#0D0F12" } },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "fontSize": 20,
+            "fontFamily": "Segoe UI Bold"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": { "solid": { "color": "#94A3B8" } },
+            "fontSize": 10,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    }
+  }
+}

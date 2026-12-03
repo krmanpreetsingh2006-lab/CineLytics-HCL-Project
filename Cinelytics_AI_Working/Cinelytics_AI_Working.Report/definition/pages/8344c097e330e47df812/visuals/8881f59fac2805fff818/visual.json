@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8881f59fac2805fff818",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 9,
+    "height": 160.54942293840767,
+    "width": 1920.4180974555688,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "CINELYTICS",
+                    "textStyle": {
+                      "fontFamily": "Corbel",
+                      "fontSize": "42pt",
+                      "color": "#e5a93c"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " MOVIE RATINGS & BOX-OFFICE ANALYSIS",
+                    "textStyle": {
+                      "fontFamily": "Corbel",
+                      "fontSize": "20pt",
+                      "color": "#ffffff"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " Explore movie performance, genres and profitability",
+                    "textStyle": {
+                      "fontFamily": "Corbel",
+                      "fontSize": "20pt",
+                      "color": "#999999"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

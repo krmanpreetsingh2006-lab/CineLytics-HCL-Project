@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "slicer_rating",
+  "position": {
+    "x": 782,
+    "y": 175,
+    "z": 8,
+    "height": 75,
+    "width": 356,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cleaned_movies"
+                    }
+                  },
+                  "Property": "vote_average"
+                }
+              },
+              "queryRef": "cleaned_movies.vote_average",
+              "nativeQueryRef": "TMDB Rating",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filter by Rating'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

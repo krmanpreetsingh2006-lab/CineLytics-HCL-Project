@@ -1,0 +1,192 @@
+// ============================================================================
+// CINELYTICS: MASTER DAX MEASURES SPECIFICATION
+// Domain: Sports & Entertainment (Movie Ratings & Box-Office Intelligence)
+// Author: CineLytics Analytics Team
+// Note: Harmonized with existing table names: 'cleaned_movies' and 'genres'
+// ============================================================================
+
+// ============================================================================
+// FAST-TRACK COPY-PASTE COLLECTION FOR REMAINING PAGES (PAGES 2, 3, AND 4)
+// ============================================================================
+
+Genre Movie Count = 
+DISTINCTCOUNT(cleaned_movies[movie_id])
+
+Genre Total Budget = 
+SUM(cleaned_movies[budget])
+
+Genre Total Profit = 
+CALCULATE(
+    SUM(cleaned_movies[profit]), 
+    cleaned_movies[is_profit_calculable] = 1
+)
+
+Genre ROI % = 
+VAR Rev = [Genre Revenue]
+VAR Bud = [Genre Total Budget]
+RETURN 
+    IF(Bud > 0, DIVIDE(Rev - Bud, Bud) * 100, BLANK())
+
+Valid Commercial Movies Count = 
+CALCULATE(
+    COUNTROWS(cleaned_movies), 
+    cleaned_movies[is_profit_calculable] = 1
+)
+
+Average Profit = 
+CALCULATE(
+    AVERAGE(cleaned_movies[profit]), 
+    cleaned_movies[is_profit_calculable] = 1
+)
+
+Missing Budget Count = 
+CALCULATE(
+    COUNTROWS(cleaned_movies), 
+    cleaned_movies[is_budget_missing] = 1
+)
+
+Zero Revenue Count = 
+CALCULATE(
+    COUNTROWS(cleaned_movies), 
+    cleaned_movies[is_revenue_zero] = 1
+)
+
+Multi-Genre Movie Count = 
+CALCULATE(
+    COUNTROWS(cleaned_movies), 
+    cleaned_movies[genre_count] > 1
+)
+
+Missing Runtime Count = 
+CALCULATE(
+    COUNTROWS(cleaned_movies),
+    ISBLANK(cleaned_movies[runtime]) || cleaned_movies[runtime] <= 0
+)
+
+
+// ============================================================================
+// SECTION 1: CORE PORTFOLIO MEASURES (PAGE 1 - CINEMATIC OVERVIEW)
+// ============================================================================
+
+// [KPI 1] Total Unique Movies (Strictly deduplicated)
+Total Movies = 
+DISTINCTCOUNT(cleaned_movies[movie_id])
+
+// [KPI 2] Average TMDB Community Rating (0.0 to 10.0 scale)
+Average TMDB Rating = 
+AVERAGE(cleaned_movies[vote_average])
+
+// [KPI 3] Total Worldwide Box Office Revenue
+Total Revenue = 
+SUM(cleaned_movies[revenue])
+
+// [KPI 4] Total Production Budget
+Total Budget = 
+SUM(cleaned_movies[budget])
+
+// [KPI 5] Total Net Commercial Profit
+Total Profit = 
+CALCULATE(
+    SUM(cleaned_movies[profit]),
+    cleaned_movies[is_profit_calculable] = 1
+)
+
+// [KPI 6] Average Movie Runtime
+Average Runtime = 
+CALCULATE(
+    AVERAGE(cleaned_movies[runtime]),
+    cleaned_movies[runtime] > 0
+)
+
+// [KPI 7] Return on Investment Percentage (ROI %)
+Portfolio ROI % = 
+VAR TotalRev = [Total Revenue]
+VAR TotalBud = [Total Budget]
+RETURN
+    IF(
+        TotalBud > 0,
+        DIVIDE(TotalRev - TotalBud, TotalBud) * 100,
+        BLANK()
+    )
+
+
+// ============================================================================
+// SECTION 2: GENRE INTELLIGENCE MEASURES (PAGE 2 - GENRE INTELLIGENCE)
+// ============================================================================
+
+// [Genre 0] Total Distinct Classified Genres
+Total Genres = 
+DISTINCTCOUNT(genres[genre_name])
+
+// [Genre 1] Genre Revenue
+Genre Revenue = 
+SUM(cleaned_movies[revenue])
+
+// [Genre 2] Genre Average Rating
+Genre Average Rating = 
+AVERAGE(cleaned_movies[vote_average])
+
+
+// ============================================================================
+// SECTION 3: BOX OFFICE, PROFITABILITY & TIME INTELLIGENCE (PAGE 3)
+// ============================================================================
+
+// [Top 10] Top 10 Movies by Profit Filter Flag (For Visual Level Filter)
+Top 10 Profit Rank = 
+IF(
+    cleaned_movies[is_profit_calculable] = 1,
+    RANKX(
+        FILTER(ALL(cleaned_movies), cleaned_movies[is_profit_calculable] = 1),
+        cleaned_movies[profit],
+        ,
+        DESC,
+        Dense
+    ),
+    BLANK()
+)
+
+Is Top 10 Profit = 
+IF([Top 10 Profit Rank] <= 10, 1, 0)
+
+// [Time 1] Annual Box Office Revenue
+Year-wise Revenue = 
+CALCULATE(
+    [Total Revenue],
+    ALLEXCEPT(cleaned_movies, cleaned_movies[release_year])
+)
+
+// [Time 2] Year-over-Year (YoY) Revenue Growth Rate
+YoY Revenue Growth % = 
+VAR CurrentYearRev = [Total Revenue]
+VAR CurrentYear = MAX(cleaned_movies[release_year])
+VAR PriorYearRev = 
+    CALCULATE(
+        [Total Revenue],
+        cleaned_movies[release_year] = CurrentYear - 1
+    )
+RETURN
+    IF(
+        NOT(ISBLANK(PriorYearRev)) && PriorYearRev > 0,
+        DIVIDE(CurrentYearRev - PriorYearRev, PriorYearRev) * 100,
+        BLANK()
+    )
+
+
+// ============================================================================
+// SECTION 4: DATA AUDIT, QUALITY & GOVERNANCE MEASURES (PAGE 4)
+// ============================================================================
+
+// [Audit 1] Percentage of Movies with Missing Budget
+Missing Budget Pct = 
+DIVIDE([Missing Budget Count], [Total Movies]) * 100
+
+// [Audit 2] Percentage of Movies with Zero Revenue
+Zero Revenue Pct = 
+DIVIDE([Zero Revenue Count], [Total Movies]) * 100
+
+// [Audit 3] Movies with Both Budget and Revenue Zero
+Both Budget & Revenue Zero Count = 
+CALCULATE(
+    COUNTROWS(cleaned_movies),
+    cleaned_movies[is_budget_missing] = 1 && cleaned_movies[is_revenue_zero] = 1
+)

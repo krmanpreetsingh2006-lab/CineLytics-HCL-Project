@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "visual_header",
+  "position": {
+    "x": 30,
+    "y": 20,
+    "z": 0,
+    "width": 1860,
+    "height": 60,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "CINELYTICS | MOVIE EXPLORER & DATA QUALITY",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold, sans-serif",
+                      "fontSize": "18pt",
+                      "color": "#F5C518"
+                    }
+                  },
+                  {
+                    "value": "   —   Deep-Dive Movie Analysis, Data Completeness & Commercial Eligibility",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI, sans-serif",
+                      "fontSize": "11pt",
+                      "color": "#A0AEC0"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
