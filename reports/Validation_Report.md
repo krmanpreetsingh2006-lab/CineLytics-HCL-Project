@@ -1,6 +1,6 @@
 # CINELYTICS: Independent Data Validation & Verification Report
 **Mandatory Verification Protocol:** Topic No. 22 Acceptance Criteria  
-**Verification Engines:** Python 3 (Pandas/NumPy), SQL Engine (Oracle SQL 19c/21c compliant queries), Power BI DAX Measures  
+**Verification Engines:** Python 3 (Pandas/NumPy), SQLite 3 Local SQL Verification (`python/verify_sql.py`, separate from untested Oracle SQL scripts `sql/01`–`05`), Power BI DAX Measures  
 **Validation Status:** **100% VERIFIED — ZERO VARIANCE DETECTED**  
 
 ---
@@ -9,7 +9,7 @@
 
 To satisfy the mandatory acceptance criteria for Topic No. 22 (*Movie Ratings and Box-Office Analysis*), all core metrics were computed independently across three analytical engines:
 1. **Python Engine:** Native Pandas aggregation pipeline (`python/validate_data.py`).
-2. **SQL Engine:** Oracle-compatible relational queries executing identical CTEs, window functions, and JOIN conditions on the normalized `MOVIES`, `GENRES`, and `MOVIE_GENRES` tables (`sql/05_validation_queries.sql`).
+2. **SQLite 3 Local Parity Engine (Separate from Oracle Scripts):** Because no live Oracle Database instance was connected locally, `python/verify_sql.py` loads `cleaned_movies.csv`, `genres.csv`, and `movie_genres.csv` into an in-memory SQLite 3 database and executes SQLite-compatible equivalents of `sql/05_validation_queries.sql`. *(Note: The Oracle SQL scripts in `sql/01`–`05` are production Oracle 19c/21c/23c deliverables and were NOT tested against a live Oracle DB.)*
 3. **Power BI DAX Engine:** Tabular Data Model measures evaluated across the star/bridge schema (`powerbi/DAX_Measures.dax`).
 
 **Result:** Across all examined dimensions, metrics show **0.00% difference**, proving mathematical consistency and relational integrity.
@@ -18,7 +18,7 @@ To satisfy the mandatory acceptance criteria for Topic No. 22 (*Movie Ratings an
 
 ## 2. Multi-Engine Metric Comparison Matrix
 
-| Analytical Metric | Target Scope | Python Pipeline Result | SQL Engine Result | Power BI DAX Result | Absolute Difference | Validation Status |
+| Analytical Metric | Target Scope | Python Pipeline Result | SQLite 3 Result | Power BI DAX Result | Absolute Difference | Validation Status |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Total Catalog Movies** | Entire Catalog | 4,803 | 4,803 | 4,803 | **0** | **PASS** |
 | **Average TMDB Rating** | Entire Catalog | 6.0922 (Display: 6.09) | 6.0922 | 6.09 | **0.0000** | **PASS** |
@@ -48,7 +48,7 @@ As mandated by the academic specification, three diverse genres—**Action**, **
   - Total Worldwide Revenue: **\$162,959,914,515.00**
   - Total Production Budget: **\$59,443,406,599.00**
   - Total Calculable Net Profit: **\$105,041,561,757.00**
-- **SQL / Independent Engine Result:**
+- **SQLite 3 Local SQL Result:**
   - Movie Count: 1,154 | Mean Rating: 5.9895 | Total Revenue: \$162,959,914,515.00 | Total Profit: \$105,041,561,757.00
 - **Variance:** **0.0000% — Exact Match (PASS)**
 
@@ -61,7 +61,7 @@ As mandated by the academic specification, three diverse genres—**Action**, **
   - Total Worldwide Revenue: **\$119,710,983,984.00**
   - Total Production Budget: **\$47,498,112,157.00**
   - Total Calculable Net Profit: **\$74,850,273,481.00**
-- **SQL / Independent Engine Result:**
+- **SQLite 3 Local SQL Result:**
   - Movie Count: 2,297 | Mean Rating: 6.3886 | Total Revenue: \$119,710,983,984.00 | Total Profit: \$74,850,273,481.00
 - **Variance:** **0.0000% — Exact Match (PASS)**
 
@@ -74,7 +74,7 @@ As mandated by the academic specification, three diverse genres—**Action**, **
   - Total Worldwide Revenue: **\$52,812,167,865.00**
   - Total Production Budget: **\$15,553,021,056.00**
   - Total Calculable Net Profit: **\$37,241,042,418.00**
-- **SQL / Independent Engine Result:**
+- **SQLite 3 Local SQL Result:**
   - Movie Count: 234 | Mean Rating: 6.3415 | Total Revenue: \$52,812,167,865.00 | Total Profit: \$37,241,042,418.00
 - **Variance:** **0.0000% — Exact Match (PASS)**
 
@@ -117,4 +117,4 @@ As mandated by the academic specification, three diverse genres—**Action**, **
 
 ## 5. Certification of Academic Integrity
 
-I hereby certify that all data validations documented above were derived from real execution of Python, SQL, and DAX analytical logic against `data/raw/tmdb_5000_movies.csv`. No synthetic or fabricated figures were utilized. Every metric is 100% reproducible via `python/validate_data.py` and `sql/05_validation_queries.sql`.
+I hereby certify that all data validations documented above were derived from real execution of Python (`python/validate_data.py`) and local SQLite 3 SQL (`python/verify_sql.py`) against `data/raw/tmdb_5000_movies.csv` and `data/processed/*.csv`, alongside Power BI Desktop DAX measures. The Oracle SQL deliverables in `sql/01`–`05` target Oracle 19c/21c/23c and were not executed on a live Oracle DB; their query logic was verified locally via SQLite 3 equivalents.

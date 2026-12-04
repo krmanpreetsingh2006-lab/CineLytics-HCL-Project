@@ -144,4 +144,4 @@ jupyter notebook notebooks/Cinelytics_Analysis.ipynb
 
 ### 4. Open Power BI Dashboards
 - **Original Page 1 Binary:** Open `powerbi/Cinelytics.pbix` in Microsoft Power BI Desktop.
-- **Complete 4-Page Project:** Open `Cinelytics_AI_Working/Cinelytics_AI_Working.pbip` in Microsoft Power BI Desktop *(note: `Genre ROI` and `Commercial ROI` TMDL measures were corrected to decimal ratios for `0.0%` formatting; reopen/refresh in Desktop to view updated `214.6%` / `198.2%` percentages)*.
+- **Complete 4-Page Project:** Open `Cinelytics_AI_Working/Cinelytics_AI_Working.pbip` in Microsoft Power BI Desktop *(verified in fresh Desktop captures with `Genre ROI` displaying `214.6%` Adventure / `239.6%` Animation and `Commercial ROI` at `198.2%`)*.

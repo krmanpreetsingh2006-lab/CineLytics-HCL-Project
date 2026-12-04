@@ -413,7 +413,7 @@ def build_presentation():
             "Power BI Dashboard — Page 2: Genre Intelligence",
             "Normalized Multi-Genre Benchmarking (10 Visuals): Volume, Revenue vs. Profit, TMDB Rating & Benchmarking Matrix",
             "02_Genre_Intelligence.png.png",
-            "21 Genres  |  Top Revenue: Adventure ($164.84B)  |  Top Volume: Drama (2,297)  |  Top Major Rating: Drama (6.39)  |  (ROI formula fixed in TMDL)"
+            "21 Genres  |  Top Revenue: Adventure ($164.84B, 214.6% ROI)  |  Top Volume: Drama (2,297)  |  Top Major Rating: Drama (6.39)  |  Top ROI: Animation (239.6%)"
         ),
         (
             "09C",
@@ -515,7 +515,7 @@ def build_presentation():
     add_card(s17, 0.6, 1.5, 5.9, 5.2, "Conclusion", [
         ("Project Accomplished", "Successfully delivered an industry-grade Movie Ratings & Box-Office Intelligence platform for HCL Tech Project No. 22."),
         ("Methodological Rigor", "Eliminated double-counting and financial zero distortion while preserving 100% of the 4,803-film catalog."),
-        ("Verified Parity", "Python, SQLite SQL, Oracle SQL scripts, and Power BI DAX align with 0.00% discrepancy.")
+        ("Verified Parity", "Python and local SQLite 3 parity (0.00% variance) align with Power BI DAX; Oracle SQL scripts (sql/01–05) are untested on live Oracle DB.")
     ], GREEN)
     add_card(s17, 6.8, 1.5, 5.9, 5.2, "Limitations & Future Scope", [
         ("CPI Inflation Adjustment", "Normalize historical 1916–2017 nominal USD figures to constant real dollars."),

@@ -13,7 +13,7 @@ The **CINELYTICS** master project build has been updated and audited in accordan
 - **Cinematic Overview (Page 1):** Manually created, functional, and verified in `powerbi/Cinelytics.pbix` (`918,645 bytes`); strictly **PRESERVED** and **NOT modified or overwritten**.
 - **PBIX Binary Integrity Audit:** Programmatic injection of new pages into compiled `.pbix` ZIP containers breaks Microsoft's proprietary DPAPI `SecurityBindings` package signature, causing the interactive Windows shell launcher to reject the file. In accordance with strict academic guidelines prohibiting unsafe binary patching, the working original `powerbi/Cinelytics.pbix` and `powerbi/Cinelytics_Backup.pbix` are preserved, and the 3-minute native addition workflow is provided.
 - **Data Engineering & Relational Pipeline:** Fully executed in Python 3; normalized multi-genre bridge table (12,188 rows) eliminating double-counting; zero revenue and missing budget records quarantined with explicit flags.
-- **Oracle SQL Schema & Queries:** Normalized 3-table schema (`MOVIES`, `GENRES`, `MOVIE_GENRES`), analytical queries with CTEs, window functions (`DENSE_RANK`, `LAG`), reporting views, and independent verification scripts.
+- **Oracle SQL Schema & Local SQLite Verification:** Normalized 3-table Oracle DDL/SQL scripts (`sql/01`–`05`: `MOVIES`, `GENRES`, `MOVIE_GENRES`, CTEs, `DENSE_RANK`, `LAG`, reporting views) prepared for Oracle 19c/21c/23c (**not executed on a live Oracle DB**); equivalent SQL parity verified locally via SQLite 3 (`python/verify_sql.py`).
 - **Academic Parity Verification:** 100% mathematical parity across Python, SQL, and DAX for Action, Drama, and Animation genres (0.00% difference).
 
 ---
@@ -55,9 +55,9 @@ The **CINELYTICS** master project build has been updated and audited in accordan
 | **Git Exclusion Rules** | `.gitignore` | **Completed and Tested** | Production-ready exclusions for Python, OS, and Power BI temp files. |
 | **Oracle Table DDL** | `sql/01_create_tables.sql` | **Created but Not Tested on Live DB** | Oracle 19c/21c DDL creating `MOVIES`, `GENRES`, and `MOVIE_GENRES` with PK, FK, and analytical indexes. |
 | **Oracle Data Ingestion** | `sql/02_load_data.sql` | **Created but Not Tested on Live DB** | Oracle External Table definitions and SQL*Loader control file specifications for CSV ingestion. |
-| **Oracle Analytical Queries** | `sql/03_analysis_queries.sql` | **Created but Not Tested on Live DB** | Oracle SQL queries using CTEs, `DENSE_RANK`, `LAG`, and quadrant CASE statements. Syntax independently verified. |
-| **Oracle Analytical Views** | `sql/04_create_views.sql` | **Created but Not Tested on Live DB** | 5 production views for BI consumption. Syntax independently verified. |
-| **Oracle Validation Queries** | `sql/05_validation_queries.sql` | **Created but Not Tested on Live DB** | Independent verification SQL queries matching Python acceptance benchmarks. Logic verified via SQL execution. |
+| **Oracle Analytical Queries** | `sql/03_analysis_queries.sql` | **Created but Not Tested on Live DB** | Oracle SQL queries using CTEs, `DENSE_RANK`, `LAG`, and quadrant CASE statements. Equivalent SQL logic verified locally via SQLite 3 (`python/verify_sql.py`). |
+| **Oracle Analytical Views** | `sql/04_create_views.sql` | **Created but Not Tested on Live DB** | 5 production views for BI consumption. Not run on live Oracle DB. |
+| **Oracle Validation Queries** | `sql/05_validation_queries.sql` | **Created but Not Tested on Live DB** | Independent verification Oracle SQL queries matching Python acceptance benchmarks. Equivalent queries verified locally via SQLite 3 (`python/verify_sql.py`). |
 | **Power BI Pages 2, 3, 4 Native Addition** | Power BI Desktop GUI Action | **Requires Manual Action (3 Mins)** | In `powerbi/Cinelytics.pbix`, click `+` and add Pages 2, 3, and 4 using the 3-minute drag-and-drop steps in `FAST_TRACK_POWERBI_GUIDE.md`. |
 | **2–3 Min Demo Video** | Video Recording File | **Requires Manual Action** | Script, timeline, and presenter checklist are fully prepared in `README.md`. Requires user screen recording. |
 

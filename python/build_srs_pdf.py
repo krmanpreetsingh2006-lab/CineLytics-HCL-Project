@@ -354,7 +354,7 @@ def build_srs():
     for lim in [
         "<b>Nominal USD &amp; Missing P&amp;A Costs:</b> TMDB financials are not inflation-adjusted across 1916–2017 and exclude marketing/distribution (P&amp;A) expenses.",
         "<b>Oracle Live Execution:</b> `sql/01`–`05` scripts target Oracle 19c/21c/23c and are structurally verified locally via SQLite 3 parity tests rather than a live Oracle instance.",
-        "<b>Power BI Snapshot Refresh:</b> Existing Desktop PNG screenshots predate the `Genre ROI` / `Commercial ROI` TMDL formatting fix (`21459.4%` → `214.6%`) and were preserved unmodified per user directive; reopening `Cinelytics_AI_Working.pbip` renders the corrected values.",
+        "<b>Power BI Desktop Verification:</b> Fresh Desktop screenshots captured from `Cinelytics_AI_Working.pbip` confirm the corrected `Genre ROI` (`214.6%` Adventure, `239.6%` Animation) and `Commercial ROI` (`198.2%`) formatting.",
         "<b>Future Scope:</b> Integrate CPI inflation indexing, join `tmdb_5000_credits.csv` for cast/director star-power modeling, and automate streaming/SVOD revenue APIs."
     ]:
         story.append(Paragraph(f"• {lim}", bullet))
